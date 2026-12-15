@@ -1,6 +1,6 @@
 # Tango Nîmes
 
-Réseau de Nîmes
+Tango bus network of Nîmes Métropole: service alerts and vehicles in service, from the public real-time feeds.
 
 ## Installation
 
@@ -10,11 +10,17 @@ Réseau de Nîmes
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+No account and no API key: the defaults read the public GTFS-RT feeds of the network (published on transport.data.gouv.fr). You can change the **alerts feed URL**, the **vehicle positions feed URL**, the **followed lines** (route ids separated by commas, empty for the whole network) and the **refresh interval**. The **Test the feeds** button checks them.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+Add the **Tango Nîmes network** device from the discovery tab: it has two counters, _Active alerts_ and _Vehicles in service_, kept in history.
+
+## Scenes and dashboards
+
+- **Trigger** "New service alert": fires when a new alert appears (filter by line; variables `line`, `title`, `description`). Alerts already active at startup do not fire it.
+- **Action** "Refresh the Tango network": reads the feeds now and returns `alerts` and `vehicles`.
+- **Widget** "Tango network": counters, latest alert and a refresh button.
 
 ## Help
 
