@@ -13,5 +13,17 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Tango Nîmes integration, created from the Gladys JavaScript template.
+- "Tango Nîmes network" device: active alerts and vehicles in service, read from the public GTFS-RT feeds (cloud, France only).
+- Scene trigger `new_alert`, scene action `refresh_network` and dashboard widget `network_status`.
+- Configuration: feed URLs, followed lines, refresh interval, "Test the feeds" button.
+- Manifest texts, documentation and messages in English, French, German and Spanish.
+
+### Removed
+
+- The template demo devices (weather station, plug, light, switch, motion sensor, camera) and their tests.
+
+### Checked
+
+- `@gladysassistant/integration-sdk` is already at its latest version (0.16.1).
 
 [Unreleased]: https://github.com/gboulvin/gladys-tango-nimes/commits/main

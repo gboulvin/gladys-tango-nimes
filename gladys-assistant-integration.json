@@ -3,79 +3,131 @@
   "type": "device",
   "name": "Tango Nîmes",
   "description": {
-    "en": "Réseau de Nîmes",
-    "fr": "Intégration Tango Nîmes pour Gladys Assistant.",
-    "de": "Tango Nîmes-Integration für Gladys Assistant.",
-    "es": "Integración de Tango Nîmes para Gladys Assistant."
+    "en": "Tango bus network of Nîmes: service alerts and vehicles",
+    "fr": "Réseau de bus Tango de Nîmes : alertes et véhicules en service",
+    "de": "Tango-Busnetz Nîmes: Störungsmeldungen und Fahrzeuge im Einsatz",
+    "es": "Red de autobuses Tango de Nîmes: avisos y vehículos en servicio"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-tango-nimes:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-tango-nimes/main/cover.png",
   "categories": ["transport"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Reads the public real-time feeds (GTFS-RT) of the Tango network of Nîmes Métropole. No account, no API key. The defaults work as is.",
+        "fr": "Lit les flux publics temps réel (GTFS-RT) du réseau Tango de Nîmes Métropole. Pas de compte, pas de clé d'API. Les valeurs par défaut conviennent.",
+        "de": "Liest die öffentlichen Echtzeit-Feeds (GTFS-RT) des Tango-Netzes von Nîmes Métropole. Kein Konto, kein API-Schlüssel. Die Standardwerte genügen.",
+        "es": "Lee los feeds públicos en tiempo real (GTFS-RT) de la red Tango de Nîmes Métropole. Sin cuenta ni clave de API. Los valores por defecto sirven."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://transport.data.gouv.fr/datasets/offre-de-transport-du-reseau-tango-de-nimes-metropole-gtfs-gtfs-rt",
+          "label": {
+            "en": "Tango data on transport.data.gouv.fr",
+            "fr": "Données Tango sur transport.data.gouv.fr",
+            "de": "Tango-Daten auf transport.data.gouv.fr",
+            "es": "Datos de Tango en transport.data.gouv.fr"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "alerts_url",
+      "type": "string",
+      "label": {
+        "en": "Alerts feed URL",
+        "fr": "URL du flux des alertes",
+        "de": "URL des Meldungen-Feeds",
+        "es": "URL del feed de avisos"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "GTFS-RT service alerts feed (http or https). Leave empty to ignore alerts.",
+        "fr": "Flux GTFS-RT des alertes (http ou https). Vide pour ignorer les alertes.",
+        "de": "GTFS-RT-Feed der Störungsmeldungen (http oder https). Leer = Meldungen ignorieren.",
+        "es": "Feed GTFS-RT de avisos (http o https). Vacío para ignorar los avisos."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "placeholder": {
+        "en": "http://…/Alert.pb",
+        "fr": "http://…/Alert.pb",
+        "de": "http://…/Alert.pb",
+        "es": "http://…/Alert.pb"
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": "http://185.220.72.38:8085/ProfilGtfsRt2_0RSProducer-TANGO/Alert.pb"
+    },
+    {
+      "key": "vehicles_url",
+      "type": "string",
+      "label": {
+        "en": "Vehicle positions feed URL",
+        "fr": "URL du flux des positions",
+        "de": "URL des Fahrzeugpositions-Feeds",
+        "es": "URL del feed de posiciones"
+      },
+      "description": {
+        "en": "GTFS-RT vehicle positions feed (http or https). Leave empty to skip the vehicle count.",
+        "fr": "Flux GTFS-RT des positions (http ou https). Vide pour ignorer le nombre de véhicules.",
+        "de": "GTFS-RT-Feed der Fahrzeugpositionen (http oder https). Leer = Fahrzeuganzahl ignorieren.",
+        "es": "Feed GTFS-RT de posiciones (http o https). Vacío para ignorar el número de vehículos."
+      },
+      "placeholder": {
+        "en": "http://…/VehiclePosition.pb",
+        "fr": "http://…/VehiclePosition.pb",
+        "de": "http://…/VehiclePosition.pb",
+        "es": "http://…/VehiclePosition.pb"
+      },
+      "required": false,
+      "default": "http://185.220.72.38:8085/ProfilGtfsRt2_0RSProducer-TANGO/VehiclePosition.pb"
+    },
+    {
+      "key": "lines",
+      "type": "string",
+      "label": {
+        "en": "Followed lines",
+        "fr": "Lignes suivies",
+        "de": "Verfolgte Linien",
+        "es": "Líneas seguidas"
+      },
+      "description": {
+        "en": "Route ids separated by commas (as in the GTFS). Empty = the whole network.",
+        "fr": "Identifiants de lignes séparés par des virgules (comme dans le GTFS). Vide = tout le réseau.",
+        "de": "Linien-IDs, durch Kommas getrennt (wie im GTFS). Leer = ganzes Netz.",
+        "es": "Identificadores de línea separados por comas (como en el GTFS). Vacío = toda la red."
+      },
+      "placeholder": {
+        "en": "e.g. T1, T2",
+        "fr": "ex. T1, T2",
+        "de": "z. B. T1, T2",
+        "es": "p. ej. T1, T2"
+      },
+      "required": false,
+      "default": ""
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the feeds are read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture des flux, en secondes (une minute minimum).",
+        "de": "Wie oft die Feeds gelesen werden, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de los feeds, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +137,141 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_feeds",
+      "label": {
+        "en": "Test the feeds",
+        "fr": "Tester les flux",
+        "de": "Feeds testen",
+        "es": "Probar los feeds"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "new_alert",
+      "label": {
+        "en": "New service alert",
+        "fr": "Nouvelle alerte",
+        "de": "Neue Störungsmeldung",
+        "es": "Nuevo aviso de servicio"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A new alert appears on the Tango network (or on the followed lines).",
+        "fr": "Une nouvelle alerte apparaît sur le réseau Tango (ou sur les lignes suivies).",
+        "de": "Eine neue Meldung erscheint im Tango-Netz (oder auf den verfolgten Linien).",
+        "es": "Aparece un nuevo aviso en la red Tango (o en las líneas seguidas)."
       },
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "key": "line",
+          "type": "string",
+          "label": {
+            "en": "Line contains",
+            "fr": "Ligne contenant",
+            "de": "Linie enthält",
+            "es": "Línea que contiene"
+          },
+          "placeholder": {
+            "en": "e.g. T1",
+            "fr": "ex. T1",
+            "de": "z. B. T1",
+            "es": "p. ej. T1"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "line",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Lines concerned",
+            "fr": "Lignes concernées",
+            "de": "Betroffene Linien",
+            "es": "Líneas afectadas"
+          }
+        },
+        {
+          "key": "title",
+          "type": "string",
+          "label": {
+            "en": "Alert title",
+            "fr": "Titre de l’alerte",
+            "de": "Titel der Meldung",
+            "es": "Título del aviso"
+          }
+        },
+        {
+          "key": "description",
+          "type": "string",
+          "label": {
+            "en": "Alert description",
+            "fr": "Description de l’alerte",
+            "de": "Beschreibung der Meldung",
+            "es": "Descripción del aviso"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_network",
+      "label": {
+        "en": "Refresh the Tango network",
+        "fr": "Actualiser le réseau Tango",
+        "de": "Tango-Netz aktualisieren",
+        "es": "Actualizar la red Tango"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Reads the feeds now and returns the number of alerts and vehicles.",
+        "fr": "Lit les flux maintenant et renvoie le nombre d’alertes et de véhicules.",
+        "de": "Liest die Feeds jetzt und liefert die Anzahl der Meldungen und Fahrzeuge.",
+        "es": "Lee los feeds ahora y devuelve el número de avisos y vehículos."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "alerts",
+          "type": "number",
+          "label": {
+            "en": "Active alerts",
+            "fr": "Alertes actives",
+            "de": "Aktive Meldungen",
+            "es": "Avisos activos"
+          }
+        },
+        {
+          "key": "vehicles",
+          "type": "number",
+          "label": {
+            "en": "Vehicles in service",
+            "fr": "Véhicules en service",
+            "de": "Fahrzeuge im Einsatz",
+            "es": "Vehículos en servicio"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
+      "key": "network_status",
+      "label": {
+        "en": "Tango network",
+        "fr": "Réseau Tango",
+        "de": "Tango-Netz",
+        "es": "Red Tango"
+      },
       "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+        "en": "Active alerts, vehicles in service and the latest alert.",
+        "fr": "Alertes actives, véhicules en service et dernière alerte.",
+        "de": "Aktive Meldungen, Fahrzeuge im Einsatz und letzte Meldung.",
+        "es": "Avisos activos, vehículos en servicio y último aviso."
       },
       "icon": "activity",
-      "action_timeout_seconds": 15
+      "action_timeout_seconds": 30
     }
-  ]
+  ],
+  "countries": ["FR"]
 }

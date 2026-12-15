@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#0b3d6b"/>
+  <rect y="400" width="800" height="134" fill="#082c4d"/>
+  <rect y="392" width="800" height="8" fill="#f2b705"/>
+  <g transform="translate(150 120)">
+    <rect x="0" y="0" width="500" height="200" rx="28" fill="#f2b705"/>
+    <rect x="30" y="30" width="95" height="75" rx="8" fill="#cfe8ff"/>
+    <rect x="140" y="30" width="95" height="75" rx="8" fill="#cfe8ff"/>
+    <rect x="250" y="30" width="95" height="75" rx="8" fill="#cfe8ff"/>
+    <rect x="360" y="30" width="110" height="75" rx="8" fill="#cfe8ff"/>
+    <rect x="0" y="130" width="500" height="14" fill="#0b3d6b" opacity=".25"/>
+    <circle cx="110" cy="205" r="32" fill="#1b1b1b"/><circle cx="110" cy="205" r="14" fill="#9aa5b1"/>
+    <circle cx="390" cy="205" r="32" fill="#1b1b1b"/><circle cx="390" cy="205" r="14" fill="#9aa5b1"/>
+  </g>
+  <text x="400" y="440" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="68" font-weight="700" fill="#ffffff">Tango Nîmes</text>
+  <text x="400" y="490" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="26" fill="#cfe8ff">Alertes et bus en temps réel</text>
+</svg>
